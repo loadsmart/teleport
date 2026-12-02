@@ -4,6 +4,7 @@ tag-pattern: &tag-pattern
   only: /(^(v)?\d+\.\d+\.\d+$)|(^[0-9]{4}\.[0-9]{1,2}\.[0-9]{1,2}\.[0-9]+$)/
 
 orbs:
+  cicd: loadsmart/cicd@1
   lumper: loadsmart/lumper@4
   aws-ecr: circleci/aws-ecr@9.5.2
 
@@ -90,6 +91,7 @@ jobs:
       - when:
           condition: << parameters.push >>
           steps:
+            - cicd/use-project-role
             - aws-ecr/ecr_login
             - aws-ecr/push_image:
                 repo: platform/teleport
